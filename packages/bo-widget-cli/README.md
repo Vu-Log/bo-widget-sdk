@@ -6,7 +6,7 @@ Command line of the widgets of the Vulog back office (BO): `bo-widget`.
 - **`bo-widget pack`** zips your build into `{id}-{version}.zip`, the archive to publish, after the same checks.
 - **`bo-widget dev --login`** runs the Vite dev server with the fake BO against a real Vulog API, with the session you open in that BO; **`bo-widget dev --token`** does the same with a token pasted from it.
 
-There is no publish command: you publish the zip in the BO, Configuration > Widgets.
+There is no publish command: you publish the zip in the BO, Configuration > Widgets (the Widgets page of BO V2).
 
 ## Install
 
