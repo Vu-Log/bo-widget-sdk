@@ -10,6 +10,8 @@ The `svelte` template builds the widget with a [Svelte 5](https://svelte.dev) co
 npm create @vulog/bo-widget my-widget -- --template svelte
 ```
 
+The template is Svelte 5 (runes) and carries no CSS framework. For a widget made for BO V2, the recommended stack adds Tailwind CSS 4 and shadcn-svelte style components (bits-ui), as the Vulog widgets do — a recommendation, not an obligation: see [The BO V2 back office](../guide/back-office-v2#recommended-stack).
+
 The code below is the template itself, built and tested by the CI of the SDK. <span v-pre>`{{name}}`</span> and <span v-pre>`{{title}}`</span> are replaced at creation by the widget id and its display name.
 
 ## How it works

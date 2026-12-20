@@ -36,6 +36,7 @@ export default defineConfig({
       {
         text: 'Concepts',
         items: [
+          { text: 'The BO V2 back office', link: '/guide/back-office-v2' },
           { text: 'Web Component or iframe', link: '/guide/web-component-or-iframe' },
           { text: 'The manifest (widget.json)', link: '/guide/manifest' },
           { text: 'The protocol', link: '/guide/protocol' },

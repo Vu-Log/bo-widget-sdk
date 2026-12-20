@@ -92,6 +92,15 @@ In dev, the fake BO uses `/__bo-widget` as `basename`, the path of its page, and
 - Keep dialogs inside the shadow root, so that focus stays in them. With MUI, use 7.3.6 or later.
 - Respect the BO theme contrast in both modes.
 
+## In BO V2
+
+[BO V2](./back-office-v2) gives the widget its design tokens as CSS variables on the document root, which inherit through the shadow root, and writes the display preferences of the user on its element. The rules that keep a widget consistent with it:
+
+- **Spacing and densities.** The user chooses a density, `comfort` (rows of 44 px, controls of 34 px) or `compact` (32 and 30), written as `data-density` on the element of the widget. Read the sizes from the variables of the document root (`--row-height`, `--control-height`, `--page-x`, `--page-y`, `--font-size-ui`…) rather than numbers, so that the widget follows the preference without code. The page margins follow the density and the width.
+- **44 px touch targets.** With `(pointer: coarse)`, every target has at least 44 px, whatever the density (`--tap-size` is 44 px), and text inputs are at 16 px so that iOS does not zoom.
+- **Light and dark.** The user chooses light, dark or system; the host sets the `dark` class and the `color-scheme` on the document root, and the tokens take their dark values. Check every screen in both modes, and keep the contrast of the audit: 4.5:1 for a text, 3:1 for what shows a state (a field outline, a focus ring).
+- **Accessibility.** Keep the focus visible: never remove an outline without replacing it (the `--ring` token is the one of the host). Give every field a label, and every error `role="alert"` so that screen readers announce it; use `aria-live` for what changes without a reload. Keep the keyboard shortcuts of the host free (Ctrl/⌘+K, `/`, `?`, the keys of a list): see [The BO V2 back office](./back-office-v2#keyboard-shortcuts-of-the-host).
+
 ## No secrets in the bundle
 
 The widget bundle is public. Never put a secret, an API key or a token in the code, in `widget.config.ts` or in a setting. A setting that needs a secret belongs to your backend. `.env.local` holds your development values and is never committed.

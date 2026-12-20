@@ -6,6 +6,15 @@ description: How AI coding agents learn the widget contract - AGENTS.md and CLAU
 
 The SDK gives AI coding agents what they need to write a widget correctly: the rules of the project, the protocol contract of the installed SDK, the Vulog API endpoints, and this documentation in a format made for them.
 
+## Building a widget for BO V2
+
+BO V2 is the Vulog back office built as a light shell whose every menu entry is a widget; it runs the same zip, the same manifest and the same protocol as the React back office (see [The BO V2 back office](./guide/back-office-v2)). For an agent writing such a widget:
+
+- the recommended stack is Svelte 5 (runes), Tailwind CSS 4 and shadcn-svelte style components (bits-ui), as the Vulog widgets do — a recommendation, not an obligation: any stack stays possible, and the widget matches the look with the CSS variables of the host;
+- declare the sub-entries, the rights (`acl`), the fleet rules (`when`) and the search targets of the widget in its `menu.json`, beside `index.js`;
+- the `when` rule language is JSON, checked when the file is read: never `eval` nor JavaScript expressions;
+- test the widget against a fake back office, and check what the user sees and what is sent.
+
 ## `AGENTS.md` and `CLAUDE.md` in every project
 
 Every project created by `npm create @vulog/bo-widget` has, at its root:

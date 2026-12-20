@@ -10,7 +10,7 @@ This guide takes you from an empty folder to a widget published in the back offi
 
 - **Node.js** 20 (20.19 or later), or 22.12 or later. Check with `node --version`.
 - **npm**, the one installed with Node.js. The projects are made for npm: their CI installs with `npm ci` from `package-lock.json`.
-- **Access to the back office of a Vulog environment** that has the **Configuration > Widgets** page. Publishing a widget needs the admin rights of that page.
+- **Access to the back office of a Vulog environment** that has the widgets administration page (**Configuration > Widgets**, or the **Widgets** page of BO V2). Publishing a widget needs the admin rights of that page.
 
 ## Create the project
 
@@ -132,7 +132,7 @@ It exits with `1` on an error. A warning, such as a call to `customElements.defi
 ## Publish it
 
 1. Open the back office of your Vulog environment with an admin account.
-2. Go to **Configuration > Widgets**.
+2. Go to **Configuration > Widgets** (the **Widgets** entry of the menu in BO V2).
 3. Click **Publish a version**, then drop `my-widget-0.1.0.zip`.
 
 There is no publish command: the zip is always published in the BO.

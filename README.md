@@ -2,7 +2,7 @@
 
 SDK, tooling and templates to build Vulog back office (BO) widgets.
 
-A BO widget is a page added to the Vulog back office menu, delivered either as a Web Component or in an iframe. This monorepo holds the npm packages, published under the `@vulog` scope, that help you build, test and package one.
+A BO widget is a page added to the Vulog back office menu, delivered either as a Web Component or in an iframe. The widgets run in both Vulog back offices: the React back office and BO V2, the light shell whose every menu entry is a widget (see [The BO V2 back office](docs/guide/back-office-v2.md) in the documentation). This monorepo holds the npm packages, published under the `@vulog` scope, that help you build, test and package one.
 
 ## Packages
 

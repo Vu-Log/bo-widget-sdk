@@ -60,7 +60,7 @@ export default class FleetReport extends HTMLElement {
 ```
 
 - `vite` serves the fake BO on `http://localhost:5173/__bo-widget/` and prints its URL. For a Web Component, `/` redirects there; for an iframe, `/` is the widget page the fake BO displays.
-- `vite build` writes `dist/` with `index.js` and `widget.json`. `npx bo-widget pack` ([`@vulog/bo-widget-cli`](../bo-widget-cli/)) zips it into `{id}-{version}.zip`, checked with the rules applied on publication; publish that zip in the BO, Configuration > Widgets.
+- `vite build` writes `dist/` with `index.js` and `widget.json`. `npx bo-widget pack` ([`@vulog/bo-widget-cli`](../bo-widget-cli/)) zips it into `{id}-{version}.zip`, checked with the rules applied on publication; publish that zip in the BO, Configuration > Widgets (the Widgets page of BO V2).
 
 ## Configuration
 
