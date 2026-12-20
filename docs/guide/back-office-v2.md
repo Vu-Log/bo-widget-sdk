@@ -1,5 +1,5 @@
 ---
-description: BO V2, the Vulog back office built as a light shell whose every menu entry is a widget - what stays the same for a widget, the slots, menu.json (sub-entries, acl, when rules, search targets), the theme and density the host gives, keyboard shortcuts, layout, weight budgets, the recommended stack and the shared base packages.
+description: BO V2, the Vulog back office built as a light shell whose every menu entry is a widget - what stays the same for a widget, the slots, menu.json (sub-entries, acl, when rules, search targets), the theme and density the host gives, keyboard shortcuts, layout, weight budgets and the recommended stack.
 ---
 
 # The BO V2 back office
@@ -115,7 +115,7 @@ An optional `when` beside `acl`, on an item of `menu.json` and on a widget that 
 - **Never `eval` nor JavaScript expressions**: the grammar is checked when `menu.json` is read, and an invalid rule is refused with a clear message naming the widget and the path of the rule.
 - `acl`, `flags` and `roles` stay accepted and add up with `when`: an item shows when its `acl`, its `when` and what its widget needs all pass.
 
-The rules of the Vulog slots are written in this format, so you can copy the rule of the slot your widget replaces, and the menu and the page never drift apart. Inside a page, the Vulog widgets evaluate the same rule with `useWhen` of `@bo/widget-kit`, so that a tab or an action hides with the same words as the menu; a widget of your own checks the same condition itself.
+The rules of the Vulog slots are written in this format, so you can copy the rule of the slot your widget replaces, and the menu and the page never drift apart. Inside a page, check the same condition so that a tab or an action hides with the same words as the menu.
 
 ### What the global search opens: `search`
 
@@ -208,7 +208,7 @@ The page shortcuts never fire while typing in a field, a select or a contentedit
 
 ## Performance budgets
 
-The Vulog widgets are built under weight budgets, measured once compressed with gzip: **40 kB for the first load** (the entry and what it imports statically) and **150 kB for everything loaded on demand** (the `import()` chunks, languages included); a widget that carries its own copy of the shared runtime gets 260 kB of first load. The build of a Vulog widget fails above its budget. We recommend the same targets for any widget on BO V2: load on demand what the first screen does not need — the full page, the forms, a chart — with an error state and a way to try again, since a chunk can fail to load. See [Code splitting](./code-splitting).
+The Vulog widgets are built under weight budgets, measured once compressed with gzip: **40 kB for the first load** (the entry and what it imports statically) and **150 kB for everything loaded on demand** (the `import()` chunks, languages included). The build of a Vulog widget fails above its budget. We recommend the same targets for any widget on BO V2: load on demand what the first screen does not need — the full page, the forms, a chart — with an error state and a way to try again, since a chunk can fail to load. See [Code splitting](./code-splitting).
 
 ## A widget of the React back office in BO V2
 
@@ -229,20 +229,3 @@ It is a recommendation, not an obligation: a widget stays a standalone bundle, a
 
 - **React and MUI**: `toCustomElement` already builds the MUI theme from `getTheme()` and updates it on `themeChanged`; change it with the `customizeTheme` option (see [Layout and isolation](./layout-and-isolation#follow-the-bo-theme)). The palette it receives is the one described above (`primary`, `secondary`, `appBar`).
 - **Any stack**: map the CSS variables of the document root (above) to your own tokens on `:host`, follow `data-density` for the sizes, and follow `themeChanged` for the mode. Read the sizes from the density variables rather than numbers, keep 44 px targets on touch screens, and render overlays inside the shadow root.
-
-## Sharing the base packages: `@bo/ui`, `@bo/widget-kit` and the shared runtime
-
-The Vulog widgets share two base packages — `@bo/ui` (the components, the design tokens, the density) and `@bo/widget-kit` (the widget element class, the context, the API client, the lists, the forms, the rules, the testing setup) — and a shared runtime. They are Vulog's workspace packages: **they are not published on npm**.
-
-The mechanism: Svelte, `@bo/ui`, `@bo/widget-kit`, TanStack Query and the SDK are built once into a pseudo-widget named `bo-runtime`, published beside the widgets under the Vulog namespace. A Vulog widget imports them at build time by a **relative address, at one exact version**:
-
-```js
-// https://widgets.vulog.center/vulog/promos/1.4.0/index.js
-import { kit__useWidget } from '../../bo-runtime/1.0.0/core-D3yXZESE.js';
-```
-
-It asks nothing of the page: no import map, no global. The file names hold the hash of their content, so two versions of the runtime can live on one page, each with its own Svelte, and an installed widget keeps the runtime it was built with. A mismatch fails loudly: at the build of the widget (a source or a version that is not the one of the runtime, an export it does not have), or in the browser with a 404 and the error of the shell.
-
-What a client widget can do with it: **nothing today**. The import address is relative to the folder of the widget's own publisher — `../../bo-runtime/...` from a widget published under your namespace leads to your namespace, not to the Vulog one — and the build plugin that writes these imports (`sharedRuntime`, `WIDGET_RUNTIME`) has no option for an absolute address. The base packages are used by the Vulog widgets; a client widget brings its own components, in any stack, and matches the look with the CSS variables of the host (above).
-
-Using them is never required: a widget stays a standalone bundle and must work without them.
