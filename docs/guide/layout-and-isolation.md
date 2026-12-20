@@ -81,8 +81,6 @@ The React template has a test that opens its dialog and checks it is in the shad
 
 The widget bundles its framework, its UI library and their versions. It shares nothing with the BO: React, MUI or any other library of the BO is not available to the widget, whatever their versions. Two widgets can use different versions of the same framework.
 
-The Vulog widgets are the exception in BO V2: they import their base packages (`@bo/ui`, `@bo/widget-kit`) from the runtime published beside them, at one exact version — see [The BO V2 back office](./back-office-v2). A client widget still ships its own copy.
-
 For React, MUI must be 7.3.6 or later (7 or 9): earlier versions trap the focus of a dialog outside a shadow root, so its text fields cannot be typed in.
 
 ## Follow the BO theme
